@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroSocial | Connect & Share</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-feather-alt"></i> AeroSocial</div>
+    <div class="nav-links">
+      <a href="#" id="nav-home"><i class="fas fa-home"></i> Feed</a>
+      <a href="#" id="nav-profile" style="display: none;"><i class="fas fa-user"></i> Profile</a>
+      <a href="#" id="nav-login" class="btn-primary">Login</a>
+      <a href="#" id="nav-logout" class="btn-secondary" style="display: none;">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+    
+    <!-- Left Sidebar (Profile Widget) -->
+    <aside class="sidebar-left" id="profile-widget" style="display: none;">
+      <div class="profile-card">
+        <img src="https://via.placeholder.com/150" alt="Profile" id="widget-pic" class="avatar-lg">
+        <h3 id="widget-name">Username</h3>
+        <p id="widget-bio" class="text-muted">Bio...</p>
+        <div class="stats">
+          <div><span id="widget-followers">0</span> Followers</div>
+          <div><span id="widget-following">0</span> Following</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Feed -->
+    <section class="feed">
+      
+      <!-- Create Post Box -->
+      <div class="create-post" id="create-post-box" style="display: none;">
+        <textarea id="post-content" placeholder="What's on your mind?"></textarea>
+        <div class="post-actions">
+          <input type="text" id="post-image" placeholder="Image URL (optional)">
+          <button class="btn-primary" id="btn-post">Post</button>
+        </div>
+      </div>
+
+      <!-- Posts Container -->
+      <div id="posts-container">
+        <!-- Posts will be injected here -->
+      </div>
+
+    </section>
+
+    <!-- Right Sidebar (Suggestions) -->
+    <aside class="sidebar-right">
+      <div class="suggestions-card">
+        <h3>Trending</h3>
+        <ul class="trending-list">
+          <li>#JavaScript</li>
+          <li>#WebDev</li>
+          <li>#AeroSocial</li>
+        </ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Login/Register Modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-content auth-modal-content">
+      <button class="close-modal" id="close-auth">&times;</button>
+      <h2 id="auth-title">Login</h2>
+      <form id="auth-form">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" required>
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="btn-primary full-width" id="auth-submit">Login</button>
+      </form>
+      <p class="auth-switch">Don't have an account? <a href="#" id="switch-to-register">Register here</a></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
